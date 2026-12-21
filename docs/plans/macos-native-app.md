@@ -1,4 +1,4 @@
-# Task Breakdown: Aplicativo macOS Nativo do Aukai (`1.0`)
+# Implementation Plan: Native macOS App (`1.0`)
 
 - **Slug:** `macos-native-app`
 - **Spec:** `docs/specs/macos-native-app.md`
@@ -8,11 +8,11 @@
 
 ---
 
-## 1. Visão Geral de Engenharia
+## 1. Engineering Overview
 
 O **Aukai 1.0** será implementado como um aplicativo macOS nativo em **Swift + SwiftUI + SwiftTerm** empacotado como bundle standalone (`dist/Aukai.app`), utilizando Swift Package Manager (`macos/AukaiApp/Package.swift`).
 
-### Arquitetura e Camadas
+### Architecture and Layers
 - **`AukaiCore` (Library Target — `Model` + `Service`):**
   - Encapsula toda a lógica de detecção de runtime Docker existente (`BR-01`), instalação sob demanda de Colima + Docker CLI + Docker Compose via Homebrew (`BR-02`), build automático de `aukai:latest` (`BR-03`), localização dos artefatos standalone em `Aukai.app/Contents/Resources/runtime/` (`BR-05`), detecção automática de autenticação do `agy` no volume `aukai-data` (`BR-04`) e montagem do comando PTY de sessão com `--rm` (`BR-06`, `BR-07`).
   - Utiliza o protocolo `CommandRunning` para permitir testes unitários determinísticos (`swift test`) sem depender de side effects no host.
@@ -25,17 +25,14 @@ O **Aukai 1.0** será implementado como um aplicativo macOS nativo em **Swift + 
 
 ## 2. Layer Stack
 
-```mermaid
-block-beta
-columns 1
-
-docs["Docs — TASK-06: README do app macOS e CHANGELOG 1.0.0 (Depends on: TASK-05)"]
-tests["Tests — TASK-05: AukaiCoreTests e tests/verify-macos-app.sh (Depends on: TASK-04)"]
-infra2["Infra — TASK-04: Script de build standalone dist/Aukai.app (Depends on: TASK-03)"]
-ui["UI/UX — TASK-03: Janela SwiftUI e terminal PTY SwiftTerm (Depends on: TASK-02)"]
-service["Service — TASK-02: AukaiCore (detecção, Colima, build e login auto) (Depends on: TASK-01)"]
-infra1["Infra — TASK-01: Estrutura SwiftPM e .gitignore (Depends on: None)"]
-```
+| Layer | Tasks | Responsibility | Depends On |
+| :--- | :--- | :--- | :--- |
+| `Docs` | `TASK-06` | README do app macOS e `CHANGELOG` `1.0.0` | `TASK-05` |
+| `Tests` | `TASK-05` | `AukaiCoreTests` e `tests/verify-macos-app.sh` | `TASK-04` |
+| `Infra` | `TASK-04` | Script de build standalone `dist/Aukai.app` | `TASK-03` |
+| `UI/UX` | `TASK-03` | Janela SwiftUI e terminal PTY SwiftTerm | `TASK-02` |
+| `Service` | `TASK-02` | `AukaiCore` (detecção, Colima, build e login auto) | `TASK-01` |
+| `Infra` | `TASK-01` | Estrutura SwiftPM e `.gitignore` | `None` |
 
 ## 3. Implementation Flow
 
@@ -48,11 +45,11 @@ flowchart LR
     T5 --> T6["TASK-06 (Docs)"]
 ```
 
-## 4. Subtasks
+## 4. Tasks
 
-### TASK-01 — Estrutura SwiftPM (`macos/AukaiApp/Package.swift`) e `.gitignore`
+### TASK-01 — SwiftPM Structure (`macos/AukaiApp/Package.swift`) and `.gitignore`
 
-- **Subtask ID:** `TASK-01`
+- **Task ID:** `TASK-01`
 - **Layer:** `Infra`
 - **Status:** `verified`
 - **Depends On:** `None`
@@ -71,9 +68,9 @@ flowchart LR
 
 ---
 
-### TASK-02 — Núcleo `AukaiCore` (detecção, Colima, build e login automático)
+### TASK-02 — `AukaiCore` Library (Detection, Colima, Build, and Auto-Login)
 
-- **Subtask ID:** `TASK-02`
+- **Task ID:** `TASK-02`
 - **Layer:** `Service`
 - **Status:** `verified`
 - **Depends On:** `TASK-01`
@@ -103,9 +100,9 @@ flowchart LR
 
 ---
 
-### TASK-03 — Interface nativa SwiftUI e terminal dedicado SwiftTerm (`AukaiApp`)
+### TASK-03 — Native SwiftUI Interface and Dedicated SwiftTerm Terminal (`AukaiApp`)
 
-- **Subtask ID:** `TASK-03`
+- **Task ID:** `TASK-03`
 - **Layer:** `UI/UX`
 - **Status:** `verified`
 - **Depends On:** `TASK-02`
@@ -128,9 +125,9 @@ flowchart LR
 
 ---
 
-### TASK-04 — Empacotamento standalone `dist/Aukai.app` (`scripts/build-macos-app.sh`)
+### TASK-04 — Standalone Bundle Packaging `dist/Aukai.app` (`scripts/build-macos-app.sh`)
 
-- **Subtask ID:** `TASK-04`
+- **Task ID:** `TASK-04`
 - **Layer:** `Infra`
 - **Status:** `verified`
 - **Depends On:** `TASK-03`
@@ -153,9 +150,9 @@ flowchart LR
 
 ---
 
-### TASK-05 — Testes unitários `AukaiCoreTests` e suíte `tests/verify-macos-app.sh`
+### TASK-05 — `AukaiCoreTests` Unit Tests and `tests/verify-macos-app.sh` Suite
 
-- **Subtask ID:** `TASK-05`
+- **Task ID:** `TASK-05`
 - **Layer:** `Tests`
 - **Status:** `verified`
 - **Depends On:** `TASK-04`
@@ -180,9 +177,9 @@ flowchart LR
 
 ---
 
-### TASK-06 — Documentação do App macOS no `README.md` e `CHANGELOG.md` (`1.0.0`)
+### TASK-06 — macOS App Documentation in `README.md` and `CHANGELOG.md` (`1.0.0`)
 
-- **Subtask ID:** `TASK-06`
+- **Task ID:** `TASK-06`
 - **Layer:** `Docs`
 - **Status:** `verified`
 - **Depends On:** `TASK-05`
@@ -201,9 +198,11 @@ flowchart LR
 
 ---
 
-## 5. Plano de Verificação
+## 5. Verification Plan
 
-### Verificação Automatizada (Core + Container Runtime + macOS App)
+- **Prerequisites / Environment:** macOS 13+ com Swift Toolchain (CommandLineTools ou Xcode) e runtime Docker/Colima ativo.
+
+### Automated Verification (Core + Container Runtime + macOS App)
 
 ```bash
 ./tests/verify-assistant.sh
@@ -211,7 +210,7 @@ flowchart LR
 ./tests/verify-macos-app.sh
 ```
 
-### Verificação Manual no macOS
+### Manual Verification on macOS
 
 ```bash
 ./scripts/build-macos-app.sh
@@ -220,7 +219,7 @@ open dist/Aukai.app
 
 ## 6. Verification
 
-> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
+> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Tasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
 - [x] Todos os cenários BDD em `docs/specs/macos-native-app.md` passaram.
 - [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.

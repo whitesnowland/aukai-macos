@@ -5,7 +5,7 @@ overridable: true
 apply_when: on_commit
 ---
 
-# Convenções de Versionamento, Commits e Branching
+# Versioning, Commits & Branching Conventions
 
 > [!IMPORTANT]
 > Padrões base de versionamento, commits e branching. Edite este arquivo conforme necessário para o repositório alvo.
@@ -18,13 +18,13 @@ apply_when: on_commit
 - **Pré-release (`0.x.y`):** Desenvolvimento inicial anterior à versão `1.0.0`.
 - **Tags Git:** Formate tags de release como `vMAJOR.MINOR.PATCH` (ex.: `v0.1.0`).
 
-## 2. Modelo de Branches
+## 2. Branching Model
 
 - **Branch Principal (`main`):** Mantida sempre limpa, estável e deployável.
-- **Isolamento de Spec e Task (Slug 1:1):** Toda spec e sua task correspondente operam em branch dedicada correspondente ao slug da spec (ex.: `feat/[slug]`, `fix/[slug]` ou `[slug]`), criada a partir de `main`.
+- **Isolamento de Spec e Plano (Slug 1:1):** Toda spec e seu plano de implementação correspondente operam em branch dedicada correspondente ao slug da spec (ex.: `feat/[slug]`, `fix/[slug]` ou `[slug]`), criada a partir de `main`.
 - **Documentação Flutuante:** Apenas `docs/` pode flutuar entre branches para ajustes transversais; código de implementação permanece estritamente isolado em sua branch até verificação e merge.
 
-## 3. Padrão de Commits Atômicos (7 Regras de Chris Beams)
+## 3. Atomic Commit Standard (Chris Beams' 7 Rules)
 
 Todo commit deve representar uma única unidade lógica atômica e seguir as 7 regras:
 
@@ -36,9 +36,9 @@ Todo commit deve representar uma única unidade lógica atômica e seguir as 7 r
 6. **Quebre as linhas do corpo em 72 caracteres.**
 7. **Use o corpo para explicar *o quê* e *por quê*, e não *como*.**
 
-### Rodapé de Rastreabilidade
+### Traceability Footer
 
-Separe os rodapés do corpo com uma linha em branco e referencie a subtask resolvida e a spec:
+Separe os rodapés do corpo com uma linha em branco e referencie a task resolvida e a spec:
 
 ```text
 Add login credential validation service

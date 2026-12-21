@@ -29,15 +29,14 @@ aukai-macos/
 ├── build-macos-app.sh       # Script de empacotamento standalone do Aukai.app
 ├── tests/
 │   └── verify-macos-app.sh  # Suíte de verificação de build, testes e bundle
-├── docs/                    # Stoat Framework, spec e tasks do app macOS
-└── template/                # Templates do Stoat Framework
+└── docs/                    # Stoat Framework v2.0.0 (guides/, templates/, specs/, plans/)
 ```
 
 ---
 
 ## Governança e Desenvolvimento
 
-Novas features seguem o **Stoat Framework** documentado em [`docs/framework.md`](docs/framework.md) e [`docs/workflow.md`](docs/workflow.md):
+Novas features seguem o **Stoat Framework `v2.0.0`** documentado em [`docs/guides/framework.md`](docs/guides/framework.md) e [`docs/guides/workflow.md`](docs/guides/workflow.md):
 - **Especificações:** [`docs/specs/`](docs/specs/)
-- **Quebras técnicas:** [`docs/tasks/`](docs/tasks/)
+- **Planos de implementação:** [`docs/plans/`](docs/plans/)
 - **Versionamento e commits:** [`docs/versioning.md`](docs/versioning.md)

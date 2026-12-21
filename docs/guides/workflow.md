@@ -16,7 +16,7 @@ flowchart TD
     B -- Sim --> C["2. Engineering (spec: pending -> working)"]
     C --> D["3. Implementation (task: working -> implemented)"]
     D --> E{"4. Verification (Independente)"}
-    E -- "Subtask Falhou (task: rejected)" --> D
+    E -- "Task Falhou (task: rejected)" --> D
     E -- "Spec Falhou" --> F["spec: rejected"]
     F --> C
     E -- "Tudo Validado (tasks: verified)" --> G["spec: done"]

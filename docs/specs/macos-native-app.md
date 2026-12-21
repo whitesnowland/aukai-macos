@@ -1,4 +1,4 @@
-# Aplicativo macOS Nativo do Aukai (`1.0`)
+# Native macOS App (`1.0`)
 
 - **Slug:** `macos-native-app`
 - **Status:** `done`
@@ -8,13 +8,13 @@
 
 ---
 
-## 1. Contexto e Objetivo
+## 1. Context and Objective
 
 Entregar a primeira versão **`1.0`** do **Aukai** como um **aplicativo macOS nativo** (Swift + SwiftUI + SwiftTerm) que oferece uma janela própria com **terminal dedicado** conectado diretamente ao container do assistente (`docs/specs/docker-runtime.md`).
 
 Na primeira execução, o aplicativo deve verificar automaticamente as dependências do ambiente no macOS — aproveitando qualquer runtime compatível com Docker já instalado (OrbStack, Colima, Docker Desktop) ou instalando **Colima + Docker CLI** (100% open-source via Homebrew) quando nenhum estiver presente —, construir a imagem do assistente se necessário e iniciar a sessão do Aukai diretamente no terminal embutido. Toda interação e autenticação (`agy login --no-browser`) ocorre diretamente no terminal oficial do `agy` dentro do container, garantindo total aderência aos Termos de Uso do Antigravity sem que o app intercepte ou armazene tokens OAuth.
 
-## 2. Escopo
+## 2. Scope
 
 ### In Scope
 - Aplicativo macOS nativo construído em **Swift + SwiftUI + SwiftTerm** (terminal PTY nativo dedicado embutido na janela).
@@ -37,7 +37,7 @@ Na primeira execução, o aplicativo deve verificar automaticamente as dependên
 - Suporte a Windows ou Linux desktop (foco exclusivo em macOS nativo).
 - Distribuição na Mac App Store / notarização paga da Apple nesta primeira especificação (foco em build/execução local `.app`).
 
-## 3. Regras de Negócio e Casos de Borda
+## 3. Business Rules and Edge Cases
 
 - **`[BR-01]` Detecção Prioritária de Runtime Existente:** Ao iniciar, o app deve verificar se `docker` e `docker compose` já estão instalados e com daemon ativo (seja OrbStack, Colima ou Docker Desktop). Se já estiverem operacionais, o app **não** deve instalar outro runtime.
 - **`[BR-02]` Instalação Open-Source sob Demanda (Colima):** Somente quando nenhum runtime compatível com Docker estiver instalado, o app deve provisionar **Colima + Docker CLI + Docker Compose** via Homebrew e iniciar o daemon (`colima start`), exibindo o status e o log de progresso ao usuário.
@@ -48,14 +48,14 @@ Na primeira execução, o aplicativo deve verificar automaticamente as dependên
 - **`[BR-07]` Encerramento Limpo de Sessão:** Ao encerrar a sessão ou fechar o aplicativo, o app deve finalizar o processo PTY/container de forma graciosa (`--rm`), evitando containers zumbis ou órfãos.
 - **`[BR-08]` Tratamento de Erros de Pré-Requisitos:** Se o usuário estiver sem internet durante o setup inicial, se o Homebrew estiver ausente ou se o daemon Docker não iniciar, o app deve exibir o erro de forma clara e oferecer ação de recuperação (ex.: tentar novamente).
 
-## 4. Requisitos Não-Funcionais e Restrições
+## 4. Non-Functional Requirements and Constraints
 
 - **Experiência Nativa macOS:** Interface limpa em SwiftUI respeitando padrões visuais do macOS (Dark/Light Mode, atalhos padrão como `⌘C`, `⌘V`, `⌘Q`, redimensionamento fluido do terminal PTY).
 - **Performance e Leveza:** App compilado nativamente em Swift (sem runtime Electron/Chromium embarcado).
 - **Compatibilidade:** macOS 13+ (Ventura ou superior), Apple Silicon (`arm64`) e Intel (`x86_64`).
 - **Aderência aos Termos de Uso:** Operação estritamente como terminal nativo sobre o CLI oficial `agy` dentro do container, sem uso do Antigravity SDK nem scraping/proxy de credenciais.
 
-## 5. Critérios de Aceite (BDD / Gherkin)
+## 5. Acceptance Criteria (BDD / Gherkin)
 
 - **Scenario 1 (Primeira execução com runtime Docker já instalado):**
   - **Given** o macOS já possui um runtime compatível com Docker ativo (ex.: OrbStack ou Colima) e a imagem `aukai:latest` ainda não foi construída
@@ -87,7 +87,7 @@ Na primeira execução, o aplicativo deve verificar automaticamente as dependên
   - **When** o usuário abre o app nativo Aukai
   - **Then** o app exibe mensagem clara explicando o pré-requisito ausente e oferece botão para tentar novamente após a correção.
 
-## 6. Decisões e Referências
+## 6. Decisions and References
 
 - **Decisões Registradas:**
   - **Stack do app macOS 1.0:** **Swift + SwiftUI + SwiftTerm** (100% nativo, open-source).
