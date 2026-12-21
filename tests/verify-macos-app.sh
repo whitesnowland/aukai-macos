@@ -3,8 +3,8 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-PACKAGE_DIR="$REPO_ROOT/clients/macos/AukaiApp"
-BUILD_SCRIPT="$REPO_ROOT/clients/macos/build-macos-app.sh"
+PACKAGE_DIR="$REPO_ROOT/AukaiApp"
+BUILD_SCRIPT="$REPO_ROOT/build-macos-app.sh"
 APP_BUNDLE="$REPO_ROOT/dist/Aukai.app"
 RUNTIME_DIR="$APP_BUNDLE/Contents/Resources/runtime"
 
@@ -38,12 +38,12 @@ assert_exec() {
 }
 
 test_build_script_and_unit_tests() {
-  assert_exec "$BUILD_SCRIPT" "clients/macos/build-macos-app.sh possui permissao de execucao"
+  assert_exec "$BUILD_SCRIPT" "build-macos-app.sh possui permissao de execucao"
 
   if sh -n "$BUILD_SCRIPT"; then
-    pass "clients/macos/build-macos-app.sh valido sintaticamente (sh -n)"
+    pass "build-macos-app.sh valido sintaticamente (sh -n)"
   else
-    fail "clients/macos/build-macos-app.sh contem erro de sintaxe"
+    fail "build-macos-app.sh contem erro de sintaxe"
   fi
 
   dev_dir=$(xcode-select -p 2>/dev/null || true)
