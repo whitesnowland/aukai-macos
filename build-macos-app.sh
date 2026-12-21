@@ -2,13 +2,21 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/../.." && pwd)
-PACKAGE_DIR="$SCRIPT_DIR/AukaiApp"
+REPO_ROOT="$SCRIPT_DIR"
+WORKSPACE_ROOT=$(CDPATH='' cd -- "$REPO_ROOT/.." && pwd)
+RUNTIME_SRC="${AUKAI_RUNTIME_DIR:-$WORKSPACE_ROOT/aukai-runtime}"
+CORE_SRC="${AUKAI_CORE_DIR:-$WORKSPACE_ROOT/aukai-core}"
+PACKAGE_DIR="$REPO_ROOT/AukaiApp"
 DIST_DIR="$REPO_ROOT/dist"
 APP_BUNDLE="$DIST_DIR/Aukai.app"
 CONTENTS_DIR="$APP_BUNDLE/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RUNTIME_DIR="$CONTENTS_DIR/Resources/runtime"
+
+if [ ! -d "$RUNTIME_SRC" ]; then
+  printf 'Erro: repositorio aukai-runtime nao encontrado em %s (defina AUKAI_RUNTIME_DIR)\n' "$RUNTIME_SRC" >&2
+  exit 1
+fi
 
 printf 'Compilando AukaiApp (release)...\n'
 swift build --package-path "$PACKAGE_DIR" -c release
@@ -60,16 +68,21 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 EOF
 
 # Embute todos os artefatos de container para funcionamento standalone (BR-05)
-cp "$REPO_ROOT/runtime/.dockerignore" "$RUNTIME_DIR/.dockerignore"
-cp "$REPO_ROOT/runtime/Dockerfile" "$RUNTIME_DIR/runtime/Dockerfile"
-cp "$REPO_ROOT/runtime/.dockerignore" "$RUNTIME_DIR/runtime/.dockerignore"
-cp "$REPO_ROOT/runtime/docker-compose.yml" "$RUNTIME_DIR/runtime/docker-compose.yml"
-cp "$REPO_ROOT/runtime/docker-compose.tailscale.yml" "$RUNTIME_DIR/runtime/docker-compose.tailscale.yml"
-cp -R "$REPO_ROOT/runtime/skills" "$RUNTIME_DIR/runtime/skills"
-cp "$REPO_ROOT/runtime/entrypoint.sh" "$RUNTIME_DIR/runtime/entrypoint.sh"
-cp -R "$REPO_ROOT/core/assistant" "$RUNTIME_DIR/core/assistant"
-cp "$REPO_ROOT/core/scripts/init-assistant.sh" "$RUNTIME_DIR/core/scripts/init-assistant.sh"
-chmod 755 "$RUNTIME_DIR/core/scripts/init-assistant.sh" "$RUNTIME_DIR/runtime/entrypoint.sh"
+cp "$RUNTIME_SRC/.dockerignore" "$RUNTIME_DIR/.dockerignore"
+cp "$RUNTIME_SRC/Dockerfile" "$RUNTIME_DIR/runtime/Dockerfile"
+cp "$RUNTIME_SRC/.dockerignore" "$RUNTIME_DIR/runtime/.dockerignore"
+cp "$RUNTIME_SRC/docker-compose.yml" "$RUNTIME_DIR/runtime/docker-compose.yml"
+cp "$RUNTIME_SRC/docker-compose.tailscale.yml" "$RUNTIME_DIR/runtime/docker-compose.tailscale.yml"
+cp -R "$RUNTIME_SRC/skills" "$RUNTIME_DIR/runtime/skills"
+cp "$RUNTIME_SRC/entrypoint.sh" "$RUNTIME_DIR/runtime/entrypoint.sh"
+if [ -d "$CORE_SRC/assistant" ]; then
+  cp -R "$CORE_SRC/assistant" "$RUNTIME_DIR/core/assistant"
+fi
+if [ -f "$CORE_SRC/scripts/init-assistant.sh" ]; then
+  cp "$CORE_SRC/scripts/init-assistant.sh" "$RUNTIME_DIR/core/scripts/init-assistant.sh"
+  chmod 755 "$RUNTIME_DIR/core/scripts/init-assistant.sh"
+fi
+chmod 755 "$RUNTIME_DIR/runtime/entrypoint.sh"
 
 printf 'Bundle standalone criado com sucesso: %s\n' "$APP_BUNDLE"
 printf 'Para abrir: open "%s"\n' "$APP_BUNDLE"
