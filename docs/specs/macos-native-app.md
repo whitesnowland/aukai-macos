@@ -96,4 +96,4 @@ Na primeira execução, o aplicativo deve verificar automaticamente as dependên
   - **Empacotamento standalone:** artefatos do container (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `assistant/`, `scripts/`, `docker/`) embutidos em `Aukai.app/Contents/Resources/` para execução independente do repositório.
   - **Fluxo de primeiro login:** detecção automática de ausência de autenticação no volume `aukai-data`, disparando `agy login --no-browser` no terminal dedicado e seguindo automaticamente para `agy` após o login.
   - **Compliance / ToS:** autenticação feita exclusivamente dentro do terminal oficial do `agy`, sem interceptação de tokens pelo app.
-- **Referências:** [`docs/specs/docker-runtime.md`](docker-runtime.md) · [`docs/specs/personal-assistant-core.md`](personal-assistant-core.md) · [`docs/framework.md`](../framework.md).
+- **Referências:** [`docs/specs/docker-runtime.md`](docker-runtime.md) · [`docs/specs/personal-assistant-core.md`](personal-assistant-core.md) · [`docs/guides/framework.md`](../guides/framework.md).

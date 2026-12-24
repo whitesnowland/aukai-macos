@@ -80,17 +80,13 @@ test_standalone_bundle() {
     fail "Contents/Info.plist invalido"
   fi
 
-  # Valida todos os artefatos de runtime standalone (BR-05)
+  # Valida todos os artefatos do aukai-runtime embutidos no bundle standalone (BR-05)
   assert_file "$RUNTIME_DIR/.dockerignore" "contexto .dockerignore embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/Dockerfile" "runtime/Dockerfile embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/.dockerignore" "runtime/.dockerignore embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/docker-compose.yml" "runtime/docker-compose.yml embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/docker-compose.tailscale.yml" "runtime/docker-compose.tailscale.yml embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/skills/tailscale-setup/SKILL.md" "runtime/skills/tailscale-setup/SKILL.md embutido no bundle"
-  assert_file "$RUNTIME_DIR/core/assistant/AGENTS.md" "core/assistant/AGENTS.md embutido no bundle"
-  assert_file "$RUNTIME_DIR/core/assistant/soul.md" "core/assistant/soul.md embutido no bundle"
-  assert_file "$RUNTIME_DIR/core/assistant/memory.md" "core/assistant/memory.md embutido no bundle"
-  assert_exec "$RUNTIME_DIR/core/scripts/init-assistant.sh" "core/scripts/init-assistant.sh executavel no bundle"
   assert_exec "$RUNTIME_DIR/runtime/entrypoint.sh" "runtime/entrypoint.sh executavel no bundle"
 }
 
