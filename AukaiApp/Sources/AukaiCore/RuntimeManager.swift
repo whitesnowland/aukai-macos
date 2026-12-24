@@ -48,7 +48,7 @@ public final class RuntimeManager: Sendable {
     throw BootstrapError(
       title: "Artefatos do container não encontrados",
       message: "Não foi possível localizar Dockerfile e docker-compose.yml no bundle do Aukai.",
-      suggestion: "Reconstrua o aplicativo usando ./clients/macos/build-macos-app.sh."
+      suggestion: "Reconstrua o aplicativo usando ./build-macos-app.sh."
     )
   }
 
